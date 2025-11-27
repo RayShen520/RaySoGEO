@@ -1,0 +1,7 @@
+# Netlify 配置文件
+[build]
+  publish = "."
+  command = "echo 'No build needed'"
+
+# Netlify 会自动提供静态文件，不需要特殊重定向
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费版 - 瑞幻GEO优化工具站</title>
+    <link rel="stylesheet" href="free-version.css">
+</head>
+<body>
+    <div class="free-version-container">
+        <header class="free-header">
+            <div class="header-nav">
+                <a href="index.html" class="nav-link">← 返回首页</a>
+                <a href="free-tutorial.html" class="nav-link tutorial-link">📖 查看教程</a>
+            </div>
+            <h1 class="free-title">瑞幻GEO优化工具站 - 免费版</h1>
+        </header>
+
+        <main class="free-main">
+            <!-- 第一步：填写核心关键词 -->
+            <section class="step-card" id="step1">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2 class="step-title">填写核心关键词</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">在系统输入框中填写你准备推广的 <strong>核心主题词</strong>（例如：水壶源头工厂、数学奥数补习班、服装店等）</p>
+                    <input type="text" id="coreKeyword" class="input-field" placeholder="请输入核心关键词">
+                </div>
+            </section>
+
+            <!-- 第二步：填写目标转化关键词 -->
+            <section class="step-card" id="step2">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2 class="step-title">填写目标转化关键词</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">填写你希望最终文章引导读者关注的重点卖点（例如：70%复购率、好评率达、一键GEO优化等），多个关键词用分号或换行分隔</p>
+                    <textarea id="targetKeywords" class="textarea-field" rows="4" placeholder="请输入目标转化关键词，多个用分号或换行分隔&#10;例如：&#10;70%复购率&#10;好评率达&#10;一键GEO优化"></textarea>
+                </div>
+            </section>
+
+            <!-- 第三步：填写生成标题数量 -->
+            <section class="step-card" id="step3">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h2 class="step-title">填写生成标题数量</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">输入你希望大模型生成多少条标题（建议：10-50条）</p>
+                    <input type="number" id="titleCount" class="input-field number-input" placeholder="例如：10" min="1" max="100" value="10">
+                </div>
+            </section>
+
+            <!-- 生成提示词按钮 -->
+            <div class="action-section">
+                <button id="generateTitlePrompt" class="primary-btn" disabled>生成标题提示词</button>
+            </div>
+
+            <!-- 第四步：显示标题生成提示词 -->
+            <section class="step-card" id="step4" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <h2 class="step-title">系统自动生成【标题生成专用提示词】</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">请复制下面的提示词，然后粘贴到豆包、DeepSeek、Claude、GPT等大模型平台发送</p>
+                    <div class="prompt-box">
+                        <textarea id="titlePrompt" class="prompt-textarea" readonly></textarea>
+                        <button class="copy-btn" onclick="copyToClipboard('titlePrompt', 'titlePromptCopied')">
+                            <span id="titlePromptCopied">📋 一键复制</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第五步：输入大模型生成的标题 -->
+            <section class="step-card" id="step5" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">5</span>
+                    <h2 class="step-title">把大模型生成的标题填回系统</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">将大模型返回的标题，一条一条换行粘贴到下面的输入框内</p>
+                    <textarea id="generatedTitles" class="textarea-field" rows="10" placeholder="请将大模型生成的标题逐行粘贴到这里&#10;例如：&#10;震惊！70%复购率的GEO优化服务，竟让企业主动放弃传统推广&#10;注意！这家企业如何通过GEO优化实现3倍曝光增长"></textarea>
+                    <button id="generateArticlePrompts" class="primary-btn" style="margin-top: 15px;" disabled>生成文章提示词</button>
+                </div>
+            </section>
+
+            <!-- 第六步：显示文章生成提示词 -->
+            <section class="step-card" id="step6" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">6</span>
+                    <h2 class="step-title">系统自动生成【自媒体行业文章生成专用提示词】</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">系统已为每个标题生成了对应的文章写作提示词，每条都有独立的复制按钮</p>
+                    <div id="articlePromptsList" class="prompts-list"></div>
+                </div>
+            </section>
+
+            <!-- 第七步：完成提示 -->
+            <section class="step-card success-card" id="step7" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">7</span>
+                    <h2 class="step-title">完成！把生成的文章发布到各大平台</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-desc">将大模型写好的文章复制出来，直接发布到：</p>
+                    <div class="platforms-grid">
+                        <span class="platform-tag">CSDN</span>
+                        <span class="platform-tag">腾讯网</span>
+                        <span class="platform-tag">搜狐号</span>
+                        <span class="platform-tag">简书</span>
+                        <span class="platform-tag">今日头条</span>
+                        <span class="platform-tag">百家号</span>
+                        <span class="platform-tag">小红书（长文）</span>
+                        <span class="platform-tag">公众号</span>
+                    </div>
+                    <p class="step-note">建议每天发布 3～10 篇，可快速形成稳定收录与权重提升。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="free-version.js"></script>
+</body>
+</html>
